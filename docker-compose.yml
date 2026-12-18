@@ -1,0 +1,19 @@
+services:
+
+  dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./models:/app/models:ro
+      - ./reports:/app/reports:ro
+    command: python -m streamlit run dashboard/app.py --server.address=0.0.0.0
+
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - ./reports:/app/reports:ro
+    command: python -m uvicorn api.main:app --host 0.0.0.0 --port 8000
